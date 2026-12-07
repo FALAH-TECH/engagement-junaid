@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junaid & Afiya | Engagement Invitation</title>
+
+<style>
+:root {
+    --burgundy: #B76E79;
+    --burgundy-dark: #421323;
+    --gold: #b28a52;
+    --cream: #fff8ef;
+    --text: #ffddd8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--text);
+    background: var(--cream);
+    text-align: center;
+}
+
+/* FIXED BACKGROUND FOR THE INVITATION */
+.page-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #f8eee5;
+    background-image: url("inner-background.jpeg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* OPENING SCREEN */
+.opening-screen {
+    position: relative;
+    min-height: 100svh;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 18px;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(35, 13, 23, .25), rgba(35, 13, 23, .48)),
+        url("front-background.jpeg") center / cover no-repeat,
+        #7b4c54;
+}
+
+.opening-content {
+    width: min(100%, 440px);
+    color: #fff8ef;
+    position: relative;
+    z-index: 1;
+}
+
+.opening-kicker {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.opening-names {
+    font-size: clamp(34px, 9vw, 52px);
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.opening-subtitle {
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 0 auto 28px;
+    max-width: 320px;
+}
+
+/* SIMPLE ENVELOPE */
+.envelope-wrap {
+    width: min(100%, 330px);
+    margin: 0 auto 25px;
+    perspective: 900px;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.55 / 1;
+    background: #e9d2b7;
+    border: 1px solid rgba(255, 255, 255, .6);
+    border-radius: 4px;
+    box-shadow: 0 16px 35px rgba(20, 8, 12, .28);
+    overflow: hidden;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #f4e5d2, #d9b996);
+}
+
+.envelope-letter {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 8%;
+    height: 82%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    color: var(--burgundy);
+    background: #fffaf3;
+    border: 1px solid #d2b68e;
+    box-shadow: 0 2px 8px rgba(70, 35, 25, .12);
+    transition: transform 1s ease;
+}
+
+.envelope-letter span:first-child {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.envelope-letter strong {
+    font-size: clamp(23px, 6vw, 30px);
+    font-weight: normal;
+}
+
+.envelope-letter span:last-child {
+    font-size: 13px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #e7c9a7, #c69d7d);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #f1dfc8, #d4b08b);
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform .8s ease;
+    z-index: 3;
+    backface-visibility: hidden;
+}
+
+.envelope-seal {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 58%;
+    transform: translate(-50%, -50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff4e8;
+    background: var(--burgundy);
+    border: 2px solid #e6c99f;
+    font-size: 19px;
+    box-shadow: 0 3px 8px rgba(50, 20, 20, .18);
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .envelope-letter {
+    transform: translateY(-25%);
+}
+
+.envelope.open .envelope-seal {
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.open-button {
+    display: inline-block;
+    padding: 13px 29px;
+    border: 1px solid #f0d7b2;
+    border-radius: 30px;
+    background: var(--burgundy);
+    color: #fff8ef;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.open-button:hover {
+    background: var(--burgundy-dark);
+    transform: translateY(-1px);
+}
+
+.open-button:focus-visible,
+.map-button:focus-visible,
+.music-button:focus-visible,
+.reveal-button:focus-visible {
+    outline: 3px solid #d4a85e;
+    outline-offset: 4px;
+}
+
+/* INVITATION PAGE */
+.invitation {
+    display: none;
+    min-height: 100vh;
+    padding: 32px 14px 50px;
+    animation: pageFadeIn .8s ease both;
+}
+
+.invitation.visible {
+    display: block;
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.invitation-card {
+    width: min(100%, 720px);
+    margin: 0 auto;
+    padding: clamp(24px, 6vw, 48px);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.ornament {
+    color: var(--gold);
+    font-size: 24px;
+    letter-spacing: 8px;
+    margin: 8px 0 22px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 20px 0 14px;
+}
+
+.page-title {
+    color: var(--burgundy);
+    font-size: clamp(30px, 7vw, 46px);
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.intro {
+    max-width: 520px;
+    margin: 18px auto;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.couple-name {
+    color: var(--burgundy);
+    font-size: clamp(28px, 7vw, 40px);
+    font-weight: normal;
+    line-height: 1.3;
+    margin: 12px 0;
+}
+
+.ampersand {
+    color: var(--gold);
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.thin-divider {
+    width: 85px;
+    height: 1px;
+    background: var(--gold);
+    margin: 28px auto;
+}
+
+/* DATE REVEAL */
+.reveal-circles {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.reveal-button {
+    width: 88px;
+    height: 88px;
+    border: 1px solid #b28a52;
+    border-radius: 50%;
+    background: var(--burgundy);
+    color: #fff8ef;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background .25s ease, transform .25s ease;
+}
+
+.reveal-button:hover {
+    transform: translateY(-3px);
+}
+
+.reveal-button.revealed {
+    background: #f0dfc6;
+    color: var(--burgundy);
+    font-size: 18px;
+}
+
+/* COUNTDOWN */
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.time-box {
+    min-width: 68px;
+    padding: 14px 10px;
+    border: 1px solid rgba(178, 138, 82, .65);
+    background: rgba(255, 255, 255, .42);
+}
+
+.time-box span {
+    display: block;
+    color: var(--burgundy);
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-box small {
+    display: block;
+    color: #80665c;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* EVENT DETAILS */
+.event-date {
+    color: var(--burgundy);
+    font-size: clamp(24px, 6vw, 32px);
+    margin: 12px 0;
+}
+
+.event-time {
+    color: var(--gold);
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.venue {
+    font-size: 19px;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.map-button,
+.music-button {
+    display: inline-block;
+    margin: 10px 5px;
+    padding: 12px 24px;
+    border: 1px solid var(--burgundy);
+    border-radius: 28px;
+    background: var(--burgundy);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.map-button:hover,
+.music-button:hover {
+    background: var(--burgundy-dark);
+}
+
+/* CLOSING */
+.closing-message {
+    color: var(--burgundy);
+    font-size: clamp(22px, 5vw, 29px);
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.footer {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+@media (max-width: 380px) {
+    .invitation {
+        padding: 18px 9px 35px;
+    }
+
+    .invitation-card {
+        padding: 22px 14px;
+    }
+
+    .reveal-button {
+        width: 78px;
+        height: 78px;
+    }
+
+    .time-box {
+        min-width: 61px;
+        padding: 12px 7px;
+    }
+
+    .time-box span {
+        font-size: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-background" aria-hidden="true"></div>
+
+<!-- OPENING SCREEN -->
+<section class="opening-screen" id="openingScreen">
+    <div class="opening-content">
+        <p class="opening-kicker">A joyful new beginning</p>
+
+        <h1 class="opening-names">Junaid &amp; Afiya</h1>
+
+        <p class="opening-subtitle">
+            With love and happiness,<br>
+            we invite you to celebrate our engagement.
+        </p>
+
+        <div class="envelope-wrap">
+            <div class="envelope" id="envelope" aria-hidden="true">
+                <div class="envelope-back"></div>
+
+                <div class="envelope-letter">
+                    <span>You're invited</span>
+                    <strong>Junaid &amp; Afiya</strong>
+                    <span>16 December 2026</span>
+                </div>
+
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-seal">♡</div>
+            </div>
+        </div>
+
+        <button class="open-button" id="openButton" type="button">
+            Open Invitation ♡
+        </button>
+    </div>
+</section>
+
+
+<!-- INVITATION PAGE -->
+<main class="invitation" id="invitation">
+    <div class="invitation-card">
+
+        <div class="ornament">✦ ❧ ✦</div>
+
+        <p class="eyebrow">Together with our families</p>
+
+        <h2 class="page-title">Engagement Invitation</h2>
+
+        <p class="intro">
+            With the blessings of our families, we joyfully invite you
+            to celebrate the beginning of a beautiful new chapter.
+            Your presence and blessings will make our day even more special.
+        </p>
+
+        <div class="thin-divider"></div>
+
+        <p class="eyebrow">The Groom</p>
+        <h2 class="couple-name">Junaid</h2>
+
+        <div class="ampersand">&amp;</div>
+
+        <p class="eyebrow">The Bride</p>
+        <h2 class="couple-name">Afiya</h2>
+
+        <div class="thin-divider"></div>
+
+        <!-- TAP TO REVEAL DATE -->
+        <section>
+            <p class="eyebrow">A little surprise</p>
+            <p class="intro">Tap each circle to reveal our special day.</p>
+
+            <div class="reveal-circles">
+                <button class="reveal-button" type="button"
+                        data-reveal="16" aria-label="Reveal day">
+                    Tap to reveal
+                </button>
+
+                <button class="reveal-button" type="button"
+                        data-reveal="DEC" aria-label="Reveal month">
+                    Tap to reveal
+                </button>
+
+                <button class="reveal-button" type="button"
+                        data-reveal="2026" aria-label="Reveal year">
+                    Tap to reveal
+                </button>
+            </div>
+        </section>
+
+        <div class="thin-divider"></div>
+
+        <!-- COUNTDOWN -->
+        <section>
+            <p class="eyebrow">Counting down to our day</p>
+
+            <div class="countdown" aria-live="off">
+                <div class="time-box">
+                    <span id="days">0</span>
+                    <small>DAYS</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="hours">0</span>
+                    <small>HOURS</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="minutes">0</span>
+                    <small>MINUTES</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="seconds">0</span>
+                    <small>SECONDS</small>
+                </div>
+            </div>
+        </section>
+
+        <div class="thin-divider"></div>
+
+        <!-- EVENT DETAILS -->
+        <section>
+            <p class="eyebrow">The Engagement</p>
+            <p class="event-date">16 December 2026</p>
+            <p class="event-time">6:30 PM</p>
+
+            <div class="thin-divider"></div>
+
+            <p class="eyebrow">Venue</p>
+            <p class="venue">WinTouch Palm Meadows</p>
+
+            <a
+                class="map-button"
+                href="https://www.google.com/maps/search/?api=1&amp;query=WinTouch+Palm+Meadows"
+                target="_blank"
+                rel="noopener noreferrer">
+                View Location
+            </a>
+        </section>
+
+        <div class="thin-divider"></div>
+
+        <!-- CLOSING MESSAGE -->
+        <section>
+            <p class="closing-message">
+                Your presence and blessings<br>
+                would mean so much to us.
+            </p>
+
+            <p class="intro">
+                We look forward to celebrating this special day
+                with the people we love.
+            </p>
+
+            <div class="ornament">♡</div>
+
+            <p class="footer">WITH LOVE, JUNAID &amp; AFIYA</p>
+        </section>
+
+        <button class="music-button" id="musicButton" type="button">
+            ♫ Play Music
+        </button>
+
+    </div>
+</main>
+
+<!-- Optional music file: engagement-music.mp3 -->
+<audio id="engagementAudio" loop preload="none">
+    <source src="music.mp4" type="audio/mpeg">
+</audio>
+
+
+<script>
+const openButton = document.getElementById("openButton");
+const envelope = document.getElementById("envelope");
+const openingScreen = document.getElementById("openingScreen");
+const invitation = document.getElementById("invitation");
+const audio = document.getElementById("engagementAudio");
+const musicButton = document.getElementById("musicButton");
+
+let invitationOpened = false;
+
+openButton.addEventListener("click", async () => {
+    if (invitationOpened) return;
+    invitationOpened = true;
+
+    openButton.disabled = true;
+    openButton.textContent = "Opening…";
+
+    envelope.classList.add("open");
+
+    // Attempt music playback after the visitor's tap.
+    // If no music file is present, the invitation still opens normally.
+    try {
+        await audio.play();
+        musicButton.textContent = "♫ Pause Music";
+    } catch (error) {
+        musicButton.textContent = "♫ Play Music";
+    }
+
+    // Give the envelope flap time to open before showing the invitation.
+    window.setTimeout(() => {
+        openingScreen.style.display = "none";
+        invitation.classList.add("visible");
+        window.scrollTo(0, 0);
+    }, 850);
+});
+
+
+// DATE REVEAL BUTTONS
+document.querySelectorAll(".reveal-button").forEach((button) => {
+    button.addEventListener("click", () => {
+        if (button.classList.contains("revealed")) return;
+
+        button.textContent = button.dataset.reveal;
+        button.classList.add("revealed");
+        button.disabled = true;
+    });
+});
+
+
+// COUNTDOWN: 16 December 2026, 6:30 PM
+// Uses the visitor's device local time.
+const engagementDate = new Date(2026, 11, 16, 18, 30, 0).getTime();
+
+function updateCountdown() {
+    const difference = engagementDate - Date.now();
+
+    if (difference <= 0) {
+        document.getElementById("days").textContent = "0";
+        document.getElementById("hours").textContent = "0";
+        document.getElementById("minutes").textContent = "0";
+        document.getElementById("seconds").textContent = "0";
+        return;
+    }
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(
+        (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+    );
+    const minutes = Math.floor(
+        (difference % (1000 * 60 * 60)) / (1000 * 60)
+    );
+    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// MUSIC PLAY / PAUSE
+musicButton.addEventListener("click", async () => {
+    if (audio.paused) {
+        try {
+            await audio.play();
+            musicButton.textContent = "♫ Pause Music";
+        } catch (error) {
+            musicButton.textContent = "♫ Play Music";
+        }
+    } else {
+        audio.pause();
+        musicButton.textContent = "♫ Play Music";
+    }
+});
+</script>
+
+</body>
+</html>
